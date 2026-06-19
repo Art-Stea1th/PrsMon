@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PrsMon.Mobile.Views.HomePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+  <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20" RowSpacing="14">
+    <VerticalStackLayout Grid.Row="0" Spacing="4">
+      <Label x:Name="TitleLabel"
+             Text="PrsMon"
+             FontSize="28"
+             FontAttributes="Bold"
+             TextColor="{StaticResource PrimaryTextColor}" />
+      <Label x:Name="SubtitleLabel"
+             Text="Measurements dashboard"
+             FontSize="13"
+             TextColor="{StaticResource SecondaryTextColor}" />
+      <BoxView HeightRequest="2"
+               Margin="0,6,0,0"
+               Background="{StaticResource NearStarBrush}" />
+    </VerticalStackLayout>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="12">
+      <Picker x:Name="RangePicker"
+              Grid.Column="0"
+              SelectedIndexChanged="OnRangeChanged"
+              TextColor="{StaticResource PrimaryTextColor}"
+              TitleColor="{StaticResource SecondaryTextColor}" />
+      <Button x:Name="SyncButton"
+              Grid.Column="1"
+              Text="SYNC"
+              Clicked="OnSyncClicked"
+              BackgroundColor="#0F0F10"
+              TextColor="{StaticResource SecondaryTextColor}"
+              BorderColor="{StaticResource BorderLightColor}"
+              BorderWidth="1"
+              CornerRadius="0" />
+    </Grid>
+
+    <Border Grid.Row="2"
+            Padding="14"
+            BackgroundColor="{StaticResource ControlBackgroundColor}"
+            Stroke="{StaticResource BorderLightColor}"
+            StrokeShape="Rectangle">
+      <Grid RowDefinitions="Auto, *, Auto" RowSpacing="10">
+        <Label x:Name="ChartTitleLabel"
+               Text="Pressure trend"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryTextColor}" />
+        <GraphicsView x:Name="TrendGraph"
+                      Grid.Row="1"
+                      HeightRequest="260" />
+        <Label x:Name="SummaryLabel"
+               Grid.Row="2"
+               Text="No measurements yet"
+               FontSize="12"
+               TextColor="{StaticResource SecondaryTextColor}" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="3" ColumnDefinitions="*, *" ColumnSpacing="10">
+      <Button x:Name="LiveButton"
+              Grid.Column="0"
+              Text="LIVE"
+              Clicked="OnLiveClicked"
+              BackgroundColor="{StaticResource ControlBackgroundColor}"
+              TextColor="{StaticResource PrimaryTextColor}"
+              BorderColor="{StaticResource BorderLightColor}"
+              BorderWidth="1"
+              CornerRadius="0"
+              FontAttributes="Bold"
+              HeightRequest="48" />
+      <Button x:Name="PhotoButton"
+              Grid.Column="1"
+              Text="PHOTO"
+              Clicked="OnPhotoClicked"
+              BackgroundColor="{StaticResource ControlBackgroundColor}"
+              TextColor="{StaticResource PrimaryTextColor}"
+              BorderColor="{StaticResource BorderLightColor}"
+              BorderWidth="1"
+              CornerRadius="0"
+              FontAttributes="Bold"
+              HeightRequest="48" />
+    </Grid>
+  </Grid>
+</ContentPage>
+

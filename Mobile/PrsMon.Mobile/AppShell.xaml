@@ -1,0 +1,32 @@
+<Shell x:Class="PrsMon.Mobile.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:PrsMon.Mobile.Views"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.TabBarBackgroundColor="#070708"
+       Shell.TabBarForegroundColor="#DFDFE1"
+       Shell.TabBarUnselectedColor="#7F7F7F"
+       Shell.TabBarTitleColor="#DFDFE1">
+  <TabBar>
+    <ShellContent x:Name="HomeContent"
+                  Title="Home"
+                  Route="home"
+                  ContentTemplate="{DataTemplate views:HomePage}" />
+    <ShellContent x:Name="ScanContent"
+                  Title="Scan"
+                  Route="scan"
+                  ContentTemplate="{DataTemplate views:ScanPage}" />
+    <ShellContent x:Name="CaptureContent"
+                  Title="Capture"
+                  Route="capture"
+                  ContentTemplate="{DataTemplate views:CapturePage}" />
+    <ShellContent x:Name="HistoryContent"
+                  Title="History"
+                  Route="history"
+                  ContentTemplate="{DataTemplate views:HistoryPage}" />
+    <ShellContent x:Name="SettingsContent"
+                  Title="Settings"
+                  Route="settings"
+                  ContentTemplate="{DataTemplate views:SettingsPage}" />
+  </TabBar>
+</Shell>

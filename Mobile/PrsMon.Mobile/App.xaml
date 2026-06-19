@@ -1,0 +1,28 @@
+<Application x:Class="PrsMon.Mobile.App"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- Base Colors -->
+      <Color x:Key="PageBackgroundColor">#070708</Color>
+      <Color x:Key="ControlBackgroundColor">#171719</Color>
+      <Color x:Key="ControlHoverColor">#1F1F21</Color>
+      <Color x:Key="BorderColor">#1B1B1D</Color>
+      <Color x:Key="BorderLightColor">#28282B</Color>
+
+      <!-- Text Colors -->
+      <Color x:Key="PrimaryTextColor">#DFDFE1</Color>
+      <Color x:Key="SecondaryTextColor">#AFAFAF</Color>
+      <Color x:Key="DarkTextColor">#7F7F7F</Color>
+
+      <!-- Accent color; user-selectable in Settings. -->
+      <Color x:Key="AccentColor">#6750A4</Color>
+      <Color x:Key="AccentBackgroundColor">#296750A4</Color>
+      <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="AccentBackgroundBrush" Color="{StaticResource AccentBackgroundColor}" />
+      <SolidColorBrush x:Key="BorderLightBrush" Color="{StaticResource BorderLightColor}" />
+      <SolidColorBrush x:Key="NearStarBrush" Color="{StaticResource AccentColor}" />
+      <SolidColorBrush x:Key="NearStarBackgroundBrush" Color="{StaticResource AccentBackgroundColor}" />
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

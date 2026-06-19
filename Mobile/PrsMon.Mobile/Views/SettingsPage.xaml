@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PrsMon.Mobile.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+  <Grid RowDefinitions="Auto, *" Padding="24" RowSpacing="18">
+    <VerticalStackLayout Grid.Row="0" Spacing="6">
+      <Label x:Name="TitleLabel"
+             Text="Settings / ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸"
+             FontSize="28"
+             FontAttributes="Bold"
+             TextColor="{StaticResource PrimaryTextColor}" />
+      <Label x:Name="SubtitleLabel"
+             Text="App preferences"
+             FontSize="14"
+             TextColor="{StaticResource SecondaryTextColor}" />
+      <BoxView HeightRequest="2"
+               Margin="0,4,0,0"
+               Background="{StaticResource NearStarBrush}" />
+      <Label x:Name="StatusLabel"
+             Text="Ready"
+             FontSize="12"
+             TextColor="{StaticResource SecondaryTextColor}" />
+    </VerticalStackLayout>
+
+    <VerticalStackLayout Grid.Row="1" Spacing="14">
+      <Border Padding="16"
+              BackgroundColor="{StaticResource ControlBackgroundColor}"
+              Stroke="{StaticResource BorderLightColor}"
+              StrokeShape="Rectangle">
+        <VerticalStackLayout Spacing="10">
+          <Label x:Name="LanguageLabel"
+                 Text="Language / Ð¯Ð·Ñ‹Ðº"
+                 FontSize="16"
+                 FontAttributes="Bold"
+                 TextColor="{StaticResource PrimaryTextColor}" />
+          <Picker x:Name="LanguagePicker"
+                  Title="Select language"
+                  SelectedIndexChanged="OnLanguageSelected"
+                  TextColor="{StaticResource PrimaryTextColor}"
+                  TitleColor="{StaticResource SecondaryTextColor}" />
+          <Label x:Name="LanguageHintLabel"
+                 Text="Choose Russian or English (US)."
+                 FontSize="12"
+                 TextColor="{StaticResource SecondaryTextColor}" />
+        </VerticalStackLayout>
+      </Border>
+      <Border Padding="16"
+              BackgroundColor="{StaticResource ControlBackgroundColor}"
+              Stroke="{StaticResource BorderLightColor}"
+              StrokeShape="Rectangle">
+        <VerticalStackLayout Spacing="10">
+          <Label x:Name="AccentLabel"
+                 Text="Accent color"
+                 FontSize="16"
+                 FontAttributes="Bold"
+                 TextColor="{StaticResource PrimaryTextColor}" />
+          <Picker x:Name="AccentPicker"
+                  Title="Select accent"
+                  SelectedIndexChanged="OnAccentSelected"
+                  TextColor="{StaticResource PrimaryTextColor}"
+                  TitleColor="{StaticResource SecondaryTextColor}" />
+          <BoxView x:Name="AccentPreview"
+                   HeightRequest="8"
+                   Background="{StaticResource AccentBrush}" />
+          <Label x:Name="AccentHintLabel"
+                 Text="Applies to highlights, scan frame, and section dividers."
+                 FontSize="12"
+                 TextColor="{StaticResource SecondaryTextColor}" />
+        </VerticalStackLayout>
+      </Border>
+    </VerticalStackLayout>
+  </Grid>
+</ContentPage>
+

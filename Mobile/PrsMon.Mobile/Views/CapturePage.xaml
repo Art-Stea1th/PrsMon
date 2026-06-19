@@ -1,0 +1,164 @@
+﻿<ContentPage x:Class="PrsMon.Mobile.Views.CapturePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+  <Grid RowDefinitions="Auto, *, Auto" Padding="24" RowSpacing="18">
+    
+    <VerticalStackLayout Grid.Row="0" Spacing="6">
+      <Label x:Name="TitleLabel"
+             Text="PrsMon Companion"
+             FontSize="28"
+             FontAttributes="Bold"
+             TextColor="{StaticResource PrimaryTextColor}" />
+      <Label x:Name="SubtitleLabel"
+             Text="Capture display &amp; Sync offline"
+             FontSize="14"
+             TextColor="{StaticResource SecondaryTextColor}" />
+      <BoxView HeightRequest="2"
+               Margin="0,4,0,0"
+               Background="{StaticResource NearStarBrush}" />
+      <Label x:Name="StatusLabel"
+             Text="Ready"
+             FontSize="12"
+             TextColor="{StaticResource SecondaryTextColor}" />
+    </VerticalStackLayout>
+
+    <Border Grid.Row="1"
+            BackgroundColor="{StaticResource ControlBackgroundColor}"
+            Stroke="{StaticResource BorderLightColor}"
+            StrokeThickness="1"
+            StrokeShape="Rectangle"
+            Padding="16"
+            VerticalOptions="FillAndExpand">
+      <Grid RowDefinitions="*, Auto">
+        <Grid Grid.Row="0">
+          <Image x:Name="PreviewImage"
+                 Aspect="AspectFit"
+                 IsVisible="False" />
+          <VerticalStackLayout x:Name="PreviewPlaceholder"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"
+                               Spacing="12">
+            <Label x:Name="PreviewTitleLabel"
+                   Text="[ Display Photo Preview ]"
+                   TextColor="{StaticResource DarkTextColor}"
+                   HorizontalOptions="Center"
+                   FontSize="15" />
+            <Label x:Name="PreviewSubtitleLabel"
+                   Text="No image captured yet"
+                   TextColor="{StaticResource SecondaryTextColor}"
+                   HorizontalOptions="Center"
+                   FontSize="12" />
+          </VerticalStackLayout>
+          <ActivityIndicator x:Name="BusyIndicator"
+                             IsRunning="False"
+                             IsVisible="False"
+                             Color="{StaticResource PrimaryTextColor}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center" />
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,16,0,0"
+                Padding="12"
+                BackgroundColor="#0F0F10"
+                Stroke="{StaticResource BorderLightColor}"
+                StrokeThickness="1"
+                StrokeShape="Rectangle">
+          <Grid ColumnDefinitions="*, *, *">
+            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+              <Label x:Name="SysCaptionLabel" Text="SYS" TextColor="{StaticResource SecondaryTextColor}" FontSize="11" HorizontalOptions="Center"/>
+              <Label x:Name="SysLabel" Text="---" TextColor="{StaticResource PrimaryTextColor}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                  <TapGestureRecognizer Tapped="OnSysTapped" />
+                </Label.GestureRecognizers>
+              </Label>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+              <Label x:Name="DiaCaptionLabel" Text="DIA" TextColor="{StaticResource SecondaryTextColor}" FontSize="11" HorizontalOptions="Center"/>
+              <Label x:Name="DiaLabel" Text="---" TextColor="{StaticResource PrimaryTextColor}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                  <TapGestureRecognizer Tapped="OnDiaTapped" />
+                </Label.GestureRecognizers>
+              </Label>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+              <Label x:Name="PulseCaptionLabel" Text="PULSE" TextColor="{StaticResource SecondaryTextColor}" FontSize="11" HorizontalOptions="Center"/>
+              <Label x:Name="PulseLabel" Text="---" TextColor="{StaticResource PrimaryTextColor}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                  <TapGestureRecognizer Tapped="OnPulseTapped" />
+                </Label.GestureRecognizers>
+              </Label>
+            </VerticalStackLayout>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+
+    <VerticalStackLayout Grid.Row="2" Spacing="10">
+      <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+        <Button x:Name="PhotoModeButton"
+                Grid.Column="0"
+                Text="PHOTO MODE"
+                IsEnabled="False"
+                BackgroundColor="{StaticResource ControlBackgroundColor}"
+                TextColor="{StaticResource PrimaryTextColor}"
+                BorderColor="{StaticResource BorderLightColor}"
+                BorderWidth="1"
+                CornerRadius="0"
+                HeightRequest="38" />
+        <Button x:Name="LiveModeButton"
+                Grid.Column="1"
+                Text="LIVE SCAN"
+                Clicked="OnLiveModeClicked"
+                BackgroundColor="#0F0F10"
+                TextColor="{StaticResource SecondaryTextColor}"
+                BorderColor="{StaticResource BorderLightColor}"
+                BorderWidth="1"
+                CornerRadius="0"
+                HeightRequest="38" />
+      </Grid>
+      <Button x:Name="CaptureButton"
+              Text="CAPTURE DISPLAY"
+              Clicked="OnCaptureClicked"
+              BackgroundColor="{StaticResource ControlBackgroundColor}"
+              TextColor="{StaticResource PrimaryTextColor}"
+              BorderColor="{StaticResource BorderLightColor}"
+              BorderWidth="1"
+              CornerRadius="0"
+              FontAttributes="Bold"
+              HeightRequest="48"
+              SemanticProperties.Hint="Capture a blood pressure monitor display photo" />
+      <Button x:Name="ManualEntryButton"
+              Text="ENTER / EDIT VALUES"
+              Clicked="OnManualEntryClicked"
+              BackgroundColor="#0F0F10"
+              TextColor="{StaticResource SecondaryTextColor}"
+              BorderColor="{StaticResource BorderLightColor}"
+              BorderWidth="1"
+              CornerRadius="0"
+              HeightRequest="40" />
+      <Button x:Name="SaveCorrectedButton"
+              Text="SAVE CORRECTED"
+              IsVisible="False"
+              Clicked="OnSaveCorrectedClicked"
+              BackgroundColor="{StaticResource ControlBackgroundColor}"
+              TextColor="{StaticResource PrimaryTextColor}"
+              BorderColor="{StaticResource BorderLightColor}"
+              BorderWidth="1"
+              CornerRadius="0"
+              FontAttributes="Bold"
+              HeightRequest="40" />
+      <Button x:Name="SyncButton"
+              Text="SYNC READINGS"
+              Clicked="OnSyncClicked"
+              BackgroundColor="#0F0F10"
+              TextColor="{StaticResource SecondaryTextColor}"
+              BorderColor="{StaticResource BorderLightColor}"
+              BorderWidth="1"
+              CornerRadius="0"
+              HeightRequest="40" />
+    </VerticalStackLayout>
+  </Grid>
+</ContentPage>
+
