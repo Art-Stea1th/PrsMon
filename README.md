@@ -38,9 +38,7 @@ The mobile app is designed for quick capture near the blood pressure monitor. It
 
 Live scan waits for a monitor-like display before running OCR, requires all three values before confirmation, and lets every value be edited directly when recognition is wrong.
 
-![Animated mobile live camera preview showing monitor alignment and OCR detection](docs/assets/mobile-live-preview.gif)
-
-![Animated mobile live scan confirmation flow](docs/assets/mobile-live-confirmation.gif)
+![Animated mobile live camera preview showing monitor alignment and OCR detection](docs/assets/mobile-live-preview.gif) ![Animated mobile live scan confirmation flow](docs/assets/mobile-live-confirmation.gif)
 
 ## Workflow
 
